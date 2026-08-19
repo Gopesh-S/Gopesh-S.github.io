@@ -151,26 +151,69 @@ function initMobileNavDrawer() {
   const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
+  if (!hamburgerBtn || !mobileDrawer || !mobileBackdrop) {
+    return;
+  }
+
   function openDrawer() {
-    mobileDrawer?.classList.add('open');
-    mobileBackdrop?.classList.add('open');
+    mobileDrawer.classList.add('open');
+    mobileBackdrop.classList.add('open');
+
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    hamburgerBtn.setAttribute('aria-expanded', 'true');
+
     document.body.style.overflow = 'hidden';
   }
 
   function closeDrawer() {
-    mobileDrawer?.classList.remove('open');
-    mobileBackdrop?.classList.remove('open');
+    mobileDrawer.classList.remove('open');
+    mobileBackdrop.classList.remove('open');
+
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+
     document.body.style.overflow = '';
   }
 
-  hamburgerBtn?.addEventListener('click', openDrawer);
-  closeBtn?.addEventListener('click', closeDrawer);
-  mobileBackdrop?.addEventListener('click', closeDrawer);
+  function toggleDrawer() {
+    const isOpen = mobileDrawer.classList.contains('open');
 
-  mobileLinks.forEach(link => {
+    if (isOpen) {
+      closeDrawer();
+    } else {
+      openDrawer();
+    }
+  }
+
+  hamburgerBtn.addEventListener('click', toggleDrawer);
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeDrawer);
+  }
+
+  mobileBackdrop.addEventListener('click', closeDrawer);
+
+  mobileLinks.forEach((link) => {
     link.addEventListener('click', closeDrawer);
   });
+
+  /* Close using Escape key */
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' &&
+        mobileDrawer.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+  /* If screen changes from mobile to desktop,
+     automatically close the mobile drawer */
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024) {
+      closeDrawer();
+    }
+  });
 }
+
 
 /* --------------------------------------------------------------------------
    6. PROJECT CATEGORY FILTERING
