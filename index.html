@@ -177,6 +177,24 @@ footer{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backd
 .dock a{width:auto;min-width:44px;justify-content:flex-start;gap:.75rem;padding:0 1.2rem 0 .75rem;border-radius:99px}
 .tip{position:static;opacity:1;transform:none;background:none;padding:0;font-size:.95rem;color:inherit}
 }
+/* ROUND 6: light-glass dock + fluid layout for every screen */
+html{font-size:clamp(15px,.3vw + 13.9px,18px)}
+.dock{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--glass-b);box-shadow:0 12px 34px rgba(90,60,170,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.dock a{color:rgba(23,23,23,.72)}
+.dock a:hover{background:rgba(166,107,255,.16);color:#171717}
+.dock a.on{background:var(--lav);color:#171717;box-shadow:0 4px 14px rgba(166,107,255,.45)}
+.dk-t{background:rgba(255,255,255,.72);border:1px solid var(--glass-b);box-shadow:var(--gs)}
+.dk-t i{background:#171717}
+@media(min-width:901px){.tip{background:rgba(255,255,255,.92);color:#171717;border:1px solid var(--glass-b);box-shadow:var(--gs);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+/* fluid containers: grow on big monitors, shrink on phones */
+.w{width:100%;max-width:min(1200px,100%)}
+@media(min-width:1600px){.w{max-width:1380px}.grid{gap:1.75rem}}
+@media(min-width:2200px){.w{max-width:1700px}}
+@media(min-width:901px) and (max-width:1100px){.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:600px){section{padding:3rem 0}.w{padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}}
+@media(max-height:480px) and (orientation:landscape){.hero{padding-top:5rem;min-height:auto}.dock{max-height:calc(100dvh - 5rem)}}
+img,svg,iframe{max-width:100%}
+.dock a,.dk-t,.btn,.ch button,.soc a{min-height:44px}
 </style></head><body>
 <div id="bar"></div><div id="t" role="status"></div>
 <a class="brand" href="#home" aria-label="Gopesh — Home">Gopesh</a>
@@ -223,9 +241,9 @@ footer{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backd
 <div class="box rv"><h3>LinkedIn</h3><p class="mut">Academic milestones, internship recommendations and career updates.</p><a class="btn lv" href="https://www.linkedin.com/in/gopesh-s/" rel="noopener">Connect on LinkedIn</a></div>
 <div class="box rv"><h3>LeetCode</h3><p class="mut">Arrays, dynamic programming and data structure challenges.</p><a class="btn" href="https://leetcode.com/u/GOPESHMUHIL/" rel="noopener">View LeetCode Profile</a></div></div></div></section>
 
-<section id="resume" class="lem"><div class="w"><span class="eb" style="background:#171717;color:#FFF21A">Recruiter resource</span><h2>Official Resume</h2><div class="box"><h3>Gopesh_S_.pdf</h3><p class="mut">Education, skills, projects and internship experience.</p>
+<section id="resume" class="lem"><div class="w"><span class="eb" style="background:#171717;color:#FFF21A">Recruiter resource</span><h2>Official Resume</h2><div class="box"><h3>Gopesh Resume.pdf</h3><p class="mut">Education, skills, projects and internship experience.</p>
 <p><b>Degree:</b> B.Tech IT (Expected 2027) · <b>Institution:</b> Nandha Engineering College · <b>Key stack:</b> Java, Python, SQL, REST APIs · <b>DSA:</b> 150+ problems</p>
-<p><button class="btn" id="rp">View Resume</button> <a class="btn lv" href="assets/Gopesh_S_.pdf" download>Download Resume</a></p></div></div></section>
+<p><button class="btn" id="rp">View Resume</button> <a class="btn lv" href="assets/Data_Analyst_Resume.pdf" download>Download Resume</a></p></div></div></section>
 
 <section id="contact"><div class="w"><span class="eb">Let's connect</span><h2>Get In <span class="hl">Touch</span></h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2.5rem">
 <div><h4>Location</h4><p class="mut">Tirupur, Tamilnadu, India</p><h4>Email</h4><p><a href="mailto:gopeshmuhil@gmail.com">gopeshmuhil@gmail.com</a> <button class="tg" id="cp" style="cursor:pointer">Copy</button></p><h4>Phone</h4><p><a href="tel:+919976768999">+91 9976768999</a></p><h4>Status</h4><p class="mut">Open for Data Analyst &amp; Software Developer roles and internships</p></div>
@@ -290,7 +308,7 @@ function cert(i){const n=CE.length;i=(i+n)%n;cvi=i;const c=CE[i];let v=$('.cv:no
  const u='assets/certificates/'+c.f+'.jpg';v.innerHTML=`<div class="cb"><b>${c.t}</b><span>${c.o} · ${c.m}</span></div><img src="${u}" alt="${c.t} certificate"><div class="cb2"><button class="btn out" data-p aria-label="Previous">← Prev</button><a class="btn" href="${u}" target="_blank" rel="noopener">Open full size</a><button class="btn out" data-n aria-label="Next">Next →</button><button class="btn lv" data-x>Close</button></div>`;$('[data-x]',v).focus()}
 function closeRv(){const v=$('.rvw');if(v)v.remove();document.body.style.overflow=''}
 $('#rp').onclick=()=>{closeRv();const v=document.createElement('div');v.className='cv rvw';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');v.setAttribute('aria-label','Resume');
- v.innerHTML='<div class="cb"><b>Gopesh S — Resume</b><span>If the preview does not load on your device, use “Open in new tab”.</span></div><iframe src="assets/Gopesh_S_.pdf#view=FitH" title="Resume of Gopesh S"></iframe><div class="cb2"><a class="btn" href="assets/Gopesh_S_.pdf" target="_blank" rel="noopener">Open in new tab</a><a class="btn lv" href="assets/Gopesh_S_.pdf" download>Download</a><button class="btn out" data-x>Close</button></div>';
+ v.innerHTML='<div class="cb"><b>Gopesh S — Resume</b><span>If the preview does not load on your device, use “Open in new tab”.</span></div><iframe src="assets/Data_Analyst_Resume.pdf#view=FitH" title="Resume of Gopesh S"></iframe><div class="cb2"><a class="btn" href="assets/Data_Analyst_Resume.pdf" target="_blank" rel="noopener">Open in new tab</a><a class="btn lv" href="assets/Data_Analyst_Resume.pdf" download>Download</a><button class="btn out" data-x>Close</button></div>';
  v.onclick=e=>{if(e.target===v||e.target.hasAttribute('data-x'))closeRv()};document.body.appendChild(v);document.body.style.overflow='hidden';$('[data-x]',v).focus()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cert(+b.dataset.c)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeCv();closeRv()}if(cvi>=0){if(e.key==='ArrowRight')cert(cvi+1);if(e.key==='ArrowLeft')cert(cvi-1)}});
@@ -316,4 +334,5 @@ if(!live){fallback('One last step: press Send',true);return}
 b.disabled=true;b.textContent='Sending…';
 try{await emailjs.send(EMAILJS.serviceId,EMAILJS.templateId,v,{publicKey:EMAILJS.publicKey});$('#fm').hidden=true;o.hidden=false;o.innerHTML='<h3>Message sent successfully!</h3><p class="mut">Thank you for reaching out. Gopesh will reply to your email soon.</p>';toast('Message sent successfully!')}
 catch(err){b.disabled=false;b.textContent='Send Message';fallback('Sorry, the message could not be sent')}};
+dispatchEvent(new Event('scroll'));
 </script></body></html>
